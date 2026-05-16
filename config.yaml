@@ -1,0 +1,29 @@
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_duration: 1.0      # seconds per audio chunk fed into the pipeline
+  language: "en"           # ISO 639-1 code; null to let Whisper auto-detect
+
+wake_word:
+  phrases:
+    - "penguin"
+    - "hey penguin"
+  window_duration: 3.0     # seconds of rolling audio buffer to transcribe
+  model: "mlx-community/whisper-small-mlx"
+
+recording:
+  model: "mlx-community/whisper-large-v3-turbo"
+  max_duration: 30.0       # hard timeout (seconds) if VAD never fires
+  vad_aggressiveness: 2    # 0–3; higher = more aggressive silence detection
+  silence_duration: 1.5    # seconds of consecutive silence to end recording
+
+pipeline:
+  cooldown: 2.0            # seconds to wait after a command before re-entering passive mode
+
+assets:
+  ding: "assets/audio/ding.wav"  # converted from /System/Library/Sounds/Glass.aiff
+
+gemma:
+  model_id: "google/gemma-4-E4B-it"   # or gemma-4-E2B-it for faster/lighter
+  temperature: 0.7
+  max_tokens: 512
